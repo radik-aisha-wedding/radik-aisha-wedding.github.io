@@ -8,15 +8,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: tender, quiet, festive — a winter invitation with Islamic restraint
-   IDEA: a sealed paper envelope that opens onto a mihrab-arched card
-   PICTURE: the envelope with an eight-pointed-star seal, then the arch card with girih lattice
-   COLOUR and TYPE: frost white-blue ground, deep winter teal ink, muted gold seal; Cormorant Garamond + Manrope, Amiri for Arabic
-   LAYOUT: one centred column, arch card first, then verse, countdown, place, reply form */
+/* VOICE: tender, festive, warm — an invitation with Islamic restraint
+   IDEA: a gold envelope with a burgundy wax seal, opening onto a mihrab-arched card on a painted floral ground
+   PICTURE: Ottoman-style floral ground (pomegranates, tulips, blue blooms, vines) like the wedding cake, gold envelope, arch card
+   COLOUR and TYPE: cream ground, burgundy ink and seal, gold; Cormorant Garamond + Manrope, Amiri for Arabic
+   LAYOUT: one centred column of cream panels over the floral ground: arch, welcome, verse, countdown, place, reply form */
 :root{color-scheme:light dark;
---bg:light-dark(#e8eff2,#0d2125);--paper:light-dark(#f8fbfc,#15323a);--paper2:light-dark(#edf3f5,#1b3c44);
---ink:light-dark(#12343b,#e5eef0);--soft:light-dark(#4b6a70,#a9c0c4);--line:light-dark(#b9cbd0,#2f5560);
---gold:light-dark(#a8874c,#d3b77c);--gold2:light-dark(#8a6c37,#b8995c);--teal:light-dark(#2f6b6a,#7fb7b3)}
+--bg:light-dark(#f6eddc,#1e1013);--paper:light-dark(#fffaf0,#2a181b);--paper2:light-dark(#f3e6cc,#352024);
+--ink:light-dark(#3d1a1e,#f4e8d8);--soft:light-dark(#7a5a50,#cdb29e);--line:light-dark(#dcc6a0,#5a3b36);
+--gold:light-dark(#b0843a,#dcb86c);--gold2:light-dark(#8c6526,#b8934d);--teal:light-dark(#7d1d2c,#e9a3a8);
+--burg:#7d1d2c;--orn-o:light-dark(.62,.2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -29,21 +30,23 @@ body.locked{overflow:hidden;height:100vh}
 h2{font:600 clamp(30px,6vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 14px;text-wrap:balance}
 p{margin:0 0 12px}
 .muted{color:var(--soft)}
-/* snow */
-.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.snow i{position:absolute;top:-10px;border-radius:50%;background:light-dark(#fff,#cfe2e6);opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+/* floral ground and border strips */
+.orn{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--orn);background-size:220px 220px;opacity:var(--orn-o)}
+.kaima{height:22px;background-color:var(--paper);background-image:var(--kaima);background-size:44px 22px;background-repeat:repeat-x;max-width:560px;margin:0 auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,34px) clamp(18px,4vw,30px);box-shadow:0 10px 30px -22px rgba(80,30,20,.45)}
 /* language */
 .lang{position:fixed;top:12px;right:12px;z-index:30;display:flex;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:3px}
 .lang button{font:600 14px Manrope,sans-serif;border:0;background:none;color:var(--soft);min-width:44px;height:36px;border-radius:18px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* envelope */
-.env{position:fixed;inset:0;z-index:20;cursor:pointer;display:grid;place-items:center;align-content:center;gap:28px;background:var(--bg);transition:opacity .7s ease 2.3s}
+.env{position:fixed;inset:0;z-index:20;cursor:pointer;display:grid;place-items:center;align-content:center;gap:28px;background:var(--bg);transition:opacity .7s ease 2.3s;isolation:isolate}
+.env::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--orn);background-size:220px 220px;opacity:calc(var(--orn-o) + .2)}
+.env .kaima{position:absolute;left:0;right:0;max-width:none}.env .k1{top:0}.env .k2{bottom:0}
 .env.open{opacity:0;pointer-events:none}
 .env-box{position:relative;width:min(86vw,380px);aspect-ratio:16/11;perspective:900px}
 .env-back,.env-front,.env-letter,.env-flap{position:absolute;inset:0}
-.env-back{background:var(--paper2);border-radius:6px;box-shadow:0 18px 40px -18px rgba(10,40,48,.45)}
+.env-back{background:linear-gradient(160deg,#e6c57e,#c99a48 55%,#a97a30);border-radius:6px;box-shadow:0 22px 44px -16px rgba(70,30,10,.55)}
 .env-letter{inset:8% 6% 4%;z-index:2;background:var(--paper);border:1px solid var(--gold);border-radius:4px;display:grid;place-items:center;align-content:center;gap:4px;box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px var(--line)}
 .env-letter span{font:500 italic clamp(22px,6vw,28px) "Cormorant Garamond",serif;color:var(--ink)}
 .env-letter svg{width:16px;height:16px;color:var(--gold)}
@@ -52,19 +55,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .env.open .env-back,.env.open .env-front{opacity:0;transform:translateY(24%);transition:opacity .6s ease 1.6s,transform .6s ease 1.6s}
 .env.open .hint{opacity:0;transition:opacity .3s}
 .env-front{width:100%;height:100%;z-index:3}
-.env-front .p{fill:var(--paper)}.env-front .s{fill:var(--paper2)}.env-front path{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.env-front .p{fill:url(#goldA)}.env-front .s{fill:url(#goldB)}.env-front path{stroke:#9a6e2a;stroke-width:1;vector-effect:non-scaling-stroke}
 .env-flap{height:58%;transform-origin:top;transition:transform .6s ease,z-index 0s .3s;z-index:4}
 .env-flap svg{width:100%;height:100%;display:block}
-.env-flap path{fill:var(--paper2);stroke:var(--line);vector-effect:non-scaling-stroke}
+.env-flap path{fill:url(#goldC);stroke:#9a6e2a;vector-effect:non-scaling-stroke}
 .env.open .env-flap{transform:rotateX(180deg);z-index:0;opacity:0;transition:transform .6s ease .3s,z-index 0s .6s,opacity .6s ease 1.6s}
-.seal{position:absolute;left:50%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;padding:0;border-radius:50%;cursor:pointer;z-index:5;background:radial-gradient(circle at 35% 30%,#d9bd85,var(--gold) 55%,var(--gold2));box-shadow:0 6px 14px -4px rgba(60,40,10,.5),inset 0 0 0 5px rgba(255,255,255,.12);transition:transform .4s,opacity .4s}
+.seal{position:absolute;left:50%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border:0;padding:0;border-radius:50%;cursor:pointer;z-index:5;background:radial-gradient(circle at 35% 30%,#b8434f,#8a2232 50%,#5c1220);box-shadow:0 6px 14px -4px rgba(60,10,15,.6),inset 0 0 0 5px rgba(255,255,255,.08),inset 0 0 0 8px rgba(0,0,0,.12);transition:transform .4s,opacity .4s}
 .seal:hover{transform:scale(1.05)}
 .env:not(.open) .seal{animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 6px 14px -4px rgba(60,40,10,.5),0 0 0 0 rgba(168,135,76,.45)}50%{box-shadow:0 6px 14px -4px rgba(60,40,10,.5),0 0 0 14px rgba(168,135,76,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 14px -4px rgba(60,10,15,.6),0 0 0 0 rgba(125,29,44,.45)}50%{box-shadow:0 6px 14px -4px rgba(60,10,15,.6),0 0 0 14px rgba(125,29,44,0)}}
 .seal svg{width:58%;height:58%}
 .env.open .seal{animation:crack .55s ease forwards}
 @keyframes crack{0%{transform:scale(1)}35%{transform:scale(1.12)}100%{transform:scale(.4) rotate(25deg);opacity:0}}
-.hint{font:500 italic 20px "Cormorant Garamond",serif;color:var(--soft);margin:0}
+.hint{font:500 italic 20px "Cormorant Garamond",serif;color:var(--ink);margin:0;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:6px 18px}
 /* arch card */
 .hero{padding-top:120px}
 .arch{position:relative;isolation:isolate;max-width:420px;margin:0 auto;padding:96px 50px 60px;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -102,7 +105,7 @@ body.drawn .arch-in{opacity:1}
 .verse cite{display:block;margin-top:10px;font:400 14px Manrope,sans-serif;font-style:normal;color:var(--soft)}
 /* countdown */
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:18px auto 0}
-.cd div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 4px 10px}
+.cd div{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 4px 10px}
 .cd b{display:block;font:600 clamp(30px,8vw,40px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
 .cd span{font-size:13px;color:var(--soft)}
 /* place */
@@ -113,11 +116,11 @@ body.drawn .arch-in{opacity:1}
 /* form */
 form{max-width:440px;margin:18px auto 0;text-align:left;display:grid;gap:16px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
-input[type=text],select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input[type=text],select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
 textarea{min-height:88px;resize:vertical}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
 .choice legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
-.choice label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font-weight:600;text-align:center;padding:4px 8px}
+.choice label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600;text-align:center;padding:4px 8px}
 .choice label{position:relative}.choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .choice input:checked+span{color:var(--paper)}
 .choice label:has(input:checked){background:var(--teal);border-color:var(--teal)}
@@ -129,13 +132,16 @@ textarea{min-height:88px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 footer{padding-bottom:56px}
 footer .names{font-size:clamp(34px,9vw,44px)}
-@media (prefers-reduced-motion:reduce){.snow{display:none}.env,.env *,.arch *,.reveal{transition:none!important;animation:none!important}.reveal,.arch-in{opacity:1;transform:none}.arch .draw{stroke-dashoffset:0}.arch .st{opacity:1;transform:none}.lan,.lan .glow{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.env,.env *,.arch *,.reveal{transition:none!important;animation:none!important}.reveal,.arch-in{opacity:1;transform:none}.arch .draw{stroke-dashoffset:0}.arch .st{opacity:1;transform:none}.lan,.lan .glow{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="locked">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="star8" viewBox="0 0 40 40"><path d="M20 4 L31.3 8.7 L36 20 L31.3 31.3 L20 36 L8.7 31.3 L4 20 L8.7 8.7 Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 2 L26 14 L38 20 L26 26 L20 38 L14 26 L2 20 L14 14 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="4" fill="currentColor"/></symbol>
+    <linearGradient id="goldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264"/><stop offset="1" stop-color="#b8863a"/></linearGradient>
+    <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c983"/><stop offset="1" stop-color="#c0903f"/></linearGradient>
+    <linearGradient id="goldC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eccf8c"/><stop offset="1" stop-color="#c99a48"/></linearGradient>
     <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c9"/><stop offset=".6" stop-color="#f3c46e"/><stop offset="1" stop-color="#d9963c"/></linearGradient>
     <symbol id="lantern" viewBox="0 0 34 60">
       <circle cx="17" cy="2" r="2" fill="none" stroke="#b8995c" stroke-width="1.2"/>
@@ -156,7 +162,7 @@ footer .names{font-size:clamp(34px,9vw,44px)}
   </defs>
 </svg>
 
-<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="orn" aria-hidden="true"></div>
 
 <div class="lang" role="group" aria-label="Язык / Dil">
   <button type="button" data-l="ru" aria-pressed="true">RU</button>
@@ -164,6 +170,7 @@ footer .names{font-size:clamp(34px,9vw,44px)}
 </div>
 
 <div class="env" id="env">
+  <div class="kaima k1" aria-hidden="true"></div><div class="kaima k2" aria-hidden="true"></div>
   <div class="env-box">
     <div class="env-back"></div>
     <div class="env-letter"><svg><use href="#star8"/></svg><span data-i="envNames">Радик &amp; Аиша</span><svg><use href="#star8"/></svg></div>
@@ -172,7 +179,7 @@ footer .names{font-size:clamp(34px,9vw,44px)}
       <path class="p" d="M0 220 L160 104 L320 220 Z"/>
     </svg>
     <div class="env-flap"><svg viewBox="0 0 320 128" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H320 L160 126 Z"/></svg></div>
-    <button class="seal" id="seal" type="button" aria-label="Открыть приглашение" style="color:#6f5527"><svg><use href="#star8"/></svg></button>
+    <button class="seal" id="seal" type="button" aria-label="Открыть приглашение" style="color:#e7c97f"><svg><use href="#star8"/></svg></button>
   </div>
   <p class="hint" data-i="hint">Нажмите на печать</p>
 </div>
@@ -189,17 +196,18 @@ footer .names{font-size:clamp(34px,9vw,44px)}
       <p class="date arch-in" data-i="date">30 января 2027, суббота</p>
       <p class="muted arch-in" data-i="cityTime">Стамбул · 17:00</p>
     </div>
+    <div class="kaima" style="margin-top:26px" aria-hidden="true"></div>
   </section>
 
   <section class="band reveal" style="padding-top:8px">
-    <div class="wrap">
+    <div class="wrap panel">
       <p class="serif" style="font-size:clamp(20px,4.8vw,23px);line-height:1.5" data-i="welcome">Дорогие родные и друзья! По воле Всевышнего мы создаём семью и будем счастливы разделить с вами радость этого дня.</p>
       <div class="star-rule"><svg><use href="#star8"/></svg></div>
     </div>
   </section>
 
   <section class="band verse reveal" style="padding-top:0">
-    <div class="wrap">
+    <div class="wrap panel">
       <p class="ar" lang="ar">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
       <blockquote data-i="verse">«Среди Его знамений — то, что Он сотворил для вас супругов из вас самих, чтобы вы обретали в них покой, и установил между вами любовь и милосердие».</blockquote>
       <cite data-i="verseRef">Коран, сура «Ар-Рум», 30:21 · смысловой перевод</cite>
@@ -207,7 +215,7 @@ footer .names{font-size:clamp(34px,9vw,44px)}
   </section>
 
   <section class="band reveal">
-    <div class="wrap">
+    <div class="wrap panel">
       <h2 data-i="cdTitle">До нашего дня осталось</h2>
       <div class="cd" id="cd" aria-live="off">
         <div><b id="cdD">–</b><span data-i="d">дней</span></div>
@@ -236,7 +244,7 @@ footer .names{font-size:clamp(34px,9vw,44px)}
   </section>
 
   <section class="band reveal" id="rsvp">
-    <div class="wrap">
+    <div class="wrap panel">
       <h2 data-i="rsvpTitle">Вы придёте?</h2>
       <p class="muted" data-i="rsvpSub">Пожалуйста, ответьте до 31 декабря.</p>
       <form id="form" novalidate>
@@ -265,9 +273,12 @@ footer .names{font-size:clamp(34px,9vw,44px)}
   </section>
 
   <footer class="band reveal">
+    <div class="wrap panel">
     <div class="star-rule"><svg><use href="#star8"/></svg></div>
     <p class="serif muted" style="font-size:21px;font-style:italic;margin:0" data-i="wait">Ждём вас с любовью</p>
     <p class="names"><span data-i="groom">Радик</span> <em style="display:inline;font-size:.6em">&amp;</em> <span data-i="bride">Аиша</span></p>
+    </div>
+    <div class="kaima" style="margin-top:22px" aria-hidden="true"></div>
   </footer>
 </main>
 
@@ -370,15 +381,29 @@ function startReveal(){
   els.forEach(e=>io.observe(e));
 }
 
-// snow
-const sn=$("snow");
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  let h="";
-  for(let i=0;i<34;i++){
-    const sz=(2+Math.random()*4).toFixed(1), l=(Math.random()*100).toFixed(1), d=(9+Math.random()*12).toFixed(1), del=(-Math.random()*20).toFixed(1), dx=(Math.random()*60-30).toFixed(0);
-    h+=`<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${del}s;--dx:${dx}px"></i>`;
-  }
-  sn.innerHTML=h;
+// floral ground in the style of the wedding cake (drawn here, not copied): pomegranates, tulips, blue blooms, vines
+{
+const R="#c23b30",RD="#8e241e",B="#3f74b0",O="#e58a35",Y="#f2cf7c",G="#6c9a3a",GD="#4d7a2a";
+const leaf=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C4-5 11-5 15 0C11 5 4 5 0 0Z" fill="${c}"/>`;
+const bloom=(x,y,k)=>{let p="";for(let i=0;i<5;i++){const a=i*72*Math.PI/180;p+=`<circle cx="${(Math.cos(a)*4.2).toFixed(2)}" cy="${(Math.sin(a)*4.2).toFixed(2)}" r="3.3" fill="${B}"/>`;}return `<g transform="translate(${x} ${y}) scale(${k})">${p}<circle r="2.3" fill="${Y}"/></g>`;};
+const bud=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0-6C4-3 4 3 0 6C-4 3-4-3 0-6Z" fill="${O}"/>`;
+const pom=(x,y,r)=>{let seeds="";for(let i=0;i<10;i++){const a=i*36*Math.PI/180;seeds+=`<circle cx="${(Math.cos(a)*7.4).toFixed(2)}" cy="${(6+Math.sin(a)*8.2).toFixed(2)}" r="1.5" fill="${R}"/>`;}
+  return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-4 10C-14 14-22 10-26 4C-18 2-10 4-4 10Z" fill="${G}"/><path d="M4 10C14 14 22 10 26 4C18 2 10 4 4 10Z" fill="${G}"/>`+
+  `<path d="M-6-11L-7-18L-2.5-14L0-19L2.5-14L7-18L6-11Z" fill="${R}" stroke="${RD}"/><path d="M0-12C12-12 16-2 16 6C16 16 8 22 0 22C-8 22-16 16-16 6C-16-2-12-12 0-12Z" fill="${R}" stroke="${RD}"/>`+
+  `<ellipse cy="6" rx="10" ry="11" fill="${Y}"/>${seeds}<ellipse cy="6" rx="4.6" ry="5.4" fill="${B}"/><circle cy="6" r="1.8" fill="${Y}"/></g>`;};
+const tulip=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 8C1 16-1 22 0 28" stroke="${GD}" stroke-width="1.6" fill="none"/><path d="M0 22C6 16 13 16 16 12C12 20 6 24 0 22Z" fill="${G}"/>`+
+  `<path d="M0 10C-11 8-14-4-11-14C-7-6-3 0 0 10Z" fill="${R}"/><path d="M0 10C11 8 14-4 11-14C7-6 3 0 0 10Z" fill="${R}"/><path d="M0-16C6-8 6 4 0 10C-6 4-6-8 0-16Z" fill="${O}"/><path d="M0-6C2.5-2 2.5 3 0 6C-2.5 3-2.5-2 0-6Z" fill="${B}"/></g>`;
+const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g fill="none" stroke="${G}" stroke-width="1.5"><path d="M0 100C50 60 150 140 200 100"/><path d="M100 0C60 50 140 150 100 200"/><path d="M48 70C36 84 22 86 12 80"/><path d="M152 130C164 116 178 114 188 120"/></g>`+
+  leaf(66,80,-35,G)+leaf(120,116,150,G)+leaf(78,128,115,O)+leaf(124,72,-65,O)+leaf(10,62,80,G)+leaf(190,138,-100,G)+leaf(160,92,20,G)+leaf(40,108,200,G)+
+  pom(48,46,-14)+pom(152,150,14)+tulip(154,44,22)+tulip(46,150,-22)+
+  bloom(100,100,1.25)+bloom(100,24,.9)+bloom(100,176,.9)+bloom(24,104,.9)+bloom(176,96,.9)+
+  bud(0,0,45)+bud(200,0,45)+bud(0,200,45)+bud(200,200,45)+bud(128,26,30)+bud(72,174,30)+`</svg>`;
+const k=`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="0 0 44 22"><path d="M0 2.5H44M0 19.5H44" stroke="#c9a050" stroke-width="1.2"/>`+
+  `<g transform="translate(11 11)"><circle cx="0" cy="-3.2" r="2.4" fill="${R}"/><circle cx="3.2" cy="0" r="2.4" fill="${R}"/><circle cx="0" cy="3.2" r="2.4" fill="${R}"/><circle cx="-3.2" cy="0" r="2.4" fill="${R}"/><circle r="1.7" fill="${Y}"/></g>`+
+  `<path d="M24 11C26 8.5 29 8.5 30 11C29 13.5 26 13.5 24 11Z" fill="${G}"/><path d="M42 11C40 8.5 37 8.5 36 11C37 13.5 40 13.5 42 11Z" fill="${O}"/><circle cx="33" cy="11" r="2.6" fill="${B}"/><circle cx="33" cy="11" r="1" fill="${Y}"/></svg>`;
+const uri=x=>`url("data:image/svg+xml,${encodeURIComponent(x)}")`;
+document.documentElement.style.setProperty("--orn",uri(tile));
+document.documentElement.style.setProperty("--kaima",uri(k));
 }
 
 // countdown — 30.01.2027 17:00 Istanbul (UTC+3)
