@@ -109,6 +109,17 @@ body.drawn .arch-in{opacity:1}
 .cd b{display:block;font:600 clamp(30px,8vw,40px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
 .cd span{font-size:13px;color:var(--soft)}
 /* place */
+.guide{text-align:left}.guide h2{text-align:center}
+.guide h3{font:600 23px/1.2 "Cormorant Garamond",Georgia,serif;margin:22px 0 8px;color:var(--teal)}
+.guide ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.guide li{padding-left:22px;position:relative}.guide li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.guide li a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:3px}
+.guide .sub{font-size:14px;color:var(--soft)}
+.areas{display:grid;gap:12px;margin-top:6px}
+.area{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.area b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif}
+.area p{margin:4px 0 10px;font-size:15px}
+.area .row a{min-height:40px;padding:0 16px;font-size:14px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 22px;max-width:440px;margin:0 auto}
 .big-time{font:600 clamp(40px,10vw,52px)/1 "Cormorant Garamond",serif;white-space:nowrap;margin:4px 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
@@ -243,6 +254,10 @@ footer .names{font-size:clamp(34px,9vw,44px)}
     </div>
   </section>
 
+  <section class="band reveal">
+    <div class="wrap panel guide" id="guide"></div>
+  </section>
+
   <section class="band reveal" id="rsvp">
     <div class="wrap panel">
       <h2 data-i="rsvpTitle">Вы придёте?</h2>
@@ -322,6 +337,47 @@ function calUrl(){
    +"&details="+encodeURIComponent(t.calDetails)
    +"&location="+encodeURIComponent("Victoria Palace, Anadolu Cd. No:35, Park Teras AVM, Büyükşehir, 34520 Beylikdüzü/İstanbul");
 }
+const GM=q=>"https://www.google.com/maps/search/"+encodeURIComponent(q);
+const BK=q=>"https://www.booking.com/searchresults.html?ss="+encodeURIComponent(q);
+const GUIDE={
+ru:{title:"Если приезжаете раньше или остаётесь подольше",
+intro:"Зал находится в районе Бейликдюзю — это запад Стамбула. Дорога оттуда до исторического центра обычно занимает больше часа, поэтому собрали подсказки.",
+hWay:"Как добираться",
+way:["Метробус — скоростной автобус по выделенной полосе — идёт из Бейликдюзю через весь город, многие рейсы ходят круглосуточно. Нужные остановки: «Beylikdüzü» (рядом с залом) и «Cevizlibağ» (пересадка на трамвай до Султанахмета).","Проезд оплачивается картой İstanbulkart — её продают в автоматах на остановках.","От остановки метробуса до зала удобнее всего на такси.","Можно и сразу на такси до зала: из центра (Султанахмет, Таксим) около часа, в пробки дольше. Из аэропорта Стамбула (IST) — около 30 км. Удобнее заказывать через приложения Яндекс Go, BiTaksi или Uber: в приложении сразу видна примерная цена, а итоговую сумму показывает счётчик в машине. Адрес зала можно просто вписать в приложение."],
+weather:"Погода в конце января: днём около +8 °C, ночью около +4 °C, часто дождь и ветер с моря. Возьмите зонт, тёплую куртку и непромокаемую обувь.",
+hNear:"Чем заняться рядом с залом зимой",
+near:[["Торговые центры","Бейликдюзю — район с самым большим числом ТЦ в Стамбуле: тепло, кафе, магазины. Рядом с залом Perlavista и Marmara Park","Perlavista AVM"],["Марина West Istanbul","рестораны и кафе у моря, в сухой день можно пройтись по набережной","West Istanbul Marina"],["Мечеть Фатих Султан Мехмет в Бейликдюзю","для намаза рядом с залом","Beylikdüzü Fatih Sultan Mehmet Camii"]],
+hCity:"Что посмотреть в центре",
+city:[["Айя-София и Голубая мечеть","Султанахмет","Sultanahmet Meydanı"],["Мечеть Сулеймание","самая величественная мечеть Стамбула","Süleymaniye Camii"],["Гранд-базар и Египетский базар","восточные рынки, сладости и специи","Kapalıçarşı"],["Паром по Босфору","от причала Эминёню — Стамбул с воды","Eminönü İskelesi"],["Галатская башня","вид на весь старый город","Galata Kulesi"],["Мечеть Эюп Султан","одно из самых почитаемых мест Стамбула","Eyüp Sultan Camii"],["Ускюдар и Кадыкёй","азиатский берег, туда ходит паром","Üsküdar"]],
+hStay:"Где остановиться",
+areas:[["Бейликдюзю — рядом с залом","В день свадьбы до зала несколько минут на такси, район спокойный. До центра далеко.","Beylikdüzü, Istanbul"],["Султанахмет и Фатих — исторический центр","Главные мечети, базары и набережная рядом пешком. До зала больше часа.","Sultanahmet, Istanbul"],["Зейтинбурну — между центром и залом","Рядом остановка «Cevizlibağ»: трамвай до Султанахмета и метробус прямо до Бейликдюзю.","Zeytinburnu, Istanbul"]],
+map:"Отели на карте",booking:"Booking",
+note:"Кнопки открывают поиск жилья по району — выбирайте даты и бюджет сами."},
+tr:{title:"Erken gelenler veya biraz daha kalacaklar için",
+intro:"Düğün salonu İstanbul'un batısında, Beylikdüzü'nde. Tarihi merkeze yol genellikle bir saatten uzun sürüyor; bu yüzden birkaç öneri hazırladık.",
+hWay:"Ulaşım",
+way:["Metrobüs Beylikdüzü'nden şehrin içinden geçer, birçok sefer 24 saat çalışır. Önemli duraklar: \"Beylikdüzü\" (salona yakın) ve \"Cevizlibağ\" (Sultanahmet tramvayına aktarma).","Ücret İstanbulkart ile ödenir; duraklardaki otomatlardan alınabilir.","Metrobüs durağından salona en kolay taksiyle gidilir.","Doğrudan taksiyle de gelebilirsiniz: merkezden (Sultanahmet, Taksim) yaklaşık bir saat, trafikte daha uzun. İstanbul Havalimanı'ndan (IST) yaklaşık 30 km. Yandex Go, BiTaksi veya Uber uygulamalarıyla çağırmak en kolayı: uygulamada tahmini ücret görünür, kesin tutarı araçtaki taksimetre gösterir. Salonun adresini uygulamaya yazmanız yeterli."],
+weather:"Ocak sonunda hava: gündüz yaklaşık +8 °C, gece +4 °C; sık sık yağmur ve deniz rüzgârı olur. Şemsiye, sıcak mont ve su geçirmez ayakkabı almayı unutmayın.",
+hNear:"Kışın salonun yakınında ne yapılır",
+near:[["Alışveriş merkezleri","Beylikdüzü İstanbul'un en çok AVM'si olan ilçesi: sıcak, kafeler, mağazalar. Salona yakın Perlavista ve Marmara Park","Perlavista AVM"],["West Istanbul Marina","deniz kenarında restoranlar ve kafeler; kuru bir günde sahilde yürüyüş","West Istanbul Marina"],["Beylikdüzü Fatih Sultan Mehmet Camii","salona yakın namaz için","Beylikdüzü Fatih Sultan Mehmet Camii"]],
+hCity:"Merkezde gezilecek yerler",
+city:[["Ayasofya ve Sultanahmet Camii","Sultanahmet","Sultanahmet Meydanı"],["Süleymaniye Camii","İstanbul'un en görkemli camisi","Süleymaniye Camii"],["Kapalıçarşı ve Mısır Çarşısı","tatlılar, baharatlar, eski çarşılar","Kapalıçarşı"],["Boğaz vapuru","Eminönü iskelesinden İstanbul'u denizden görün","Eminönü İskelesi"],["Galata Kulesi","tüm tarihi yarımadaya manzara","Galata Kulesi"],["Eyüp Sultan Camii","İstanbul'un en önemli ziyaret yerlerinden","Eyüp Sultan Camii"],["Üsküdar ve Kadıköy","Anadolu yakası, vapurla gidilir","Üsküdar"]],
+hStay:"Nerede kalınır",
+areas:[["Beylikdüzü — salona yakın","Düğün günü salon taksiyle birkaç dakika, sakin bir bölge. Merkeze uzak.","Beylikdüzü, Istanbul"],["Sultanahmet ve Fatih — tarihi merkez","Camiler, çarşılar ve sahil yürüme mesafesinde. Salona bir saatten fazla.","Sultanahmet, Istanbul"],["Zeytinburnu — merkezle salon arasında","Cevizlibağ durağına yakın: Sultanahmet tramvayı ve doğrudan Beylikdüzü metrobüsü.","Zeytinburnu, Istanbul"]],
+map:"Haritada oteller",booking:"Booking",
+note:"Butonlar bölgedeki konaklama aramasını açar — tarih ve bütçeyi kendiniz seçin."}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function renderGuide(){
+  const g=GUIDE[lang];
+  const li=a=>`<li><a href="${GM(a[2])}" target="_blank" rel="noopener"><strong>${esc(a[0])}</strong></a> <span class="sub">— ${esc(a[1])}</span></li>`;
+  $("guide").innerHTML=`<h2>${esc(g.title)}</h2><p class="muted" style="text-align:center">${esc(g.intro)}</p>`+
+   `<h3>${esc(g.hWay)}</h3><ul>${g.way.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`+
+   `<p class="sub" style="margin:12px 0 0;padding:10px 12px;background:var(--paper2);border-radius:10px">${esc(g.weather)}</p>`+
+   `<h3>${esc(g.hNear)}</h3><ul>${g.near.map(li).join("")}</ul>`+
+   `<h3>${esc(g.hCity)}</h3><ul>${g.city.map(li).join("")}</ul>`+
+   `<h3>${esc(g.hStay)}</h3><div class="areas">${g.areas.map(a=>`<div class="area"><b>${esc(a[0])}</b><p>${esc(a[1])}</p><div class="row"><a class="btn" href="${GM((lang==="ru"?"отели ":"oteller ")+a[2])}" target="_blank" rel="noopener">${esc(g.map)}</a><a class="btn ghost" href="${BK(a[2])}" target="_blank" rel="noopener">${esc(g.booking)}</a></div></div>`).join("")}</div>`+
+   `<p class="sub" style="margin-top:12px">${esc(g.note)}</p>`;
+}
 function apply(){
   const t=T[lang];
   document.documentElement.lang=lang;
@@ -330,6 +386,7 @@ function apply(){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===lang));
   $("seal").setAttribute("aria-label", t.sealLabel);
   $("cal").href = calUrl();
+  renderGuide();
   $("err").textContent="";
   if($("out").classList.contains("show")) build();
 }
